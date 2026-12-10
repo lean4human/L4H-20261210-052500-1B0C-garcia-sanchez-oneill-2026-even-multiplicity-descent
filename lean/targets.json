@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-052500-1B0C-garcia-sanchez-oneill-2026-even-multiplicity-descent",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S$ be a numerical semigroup of even multiplicity $m=2k$. If $S$ has an irredundant decomposition into $j$ irreducible numerical semigroups with $k<j<m$, then $S$ has an irredundant decomposition into $j-1$ irreducible numerical semigroups.",
+          "title": "Even-multiplicity descent for irreducible decompositions (García-Sánchez–O’Neill, Conjecture 3.9)",
+          "value": "For even multiplicity $m=2k$, successive applications would fill every integer length from $k$ up to any attained length $j$ with $k<j<m$."
+        },
+        "zh": {
+          "statement": "设数值半群 $S$ 的重数为偶数 $m=2k$。若 $k<j<m$，且 $S$ 可以表示为 $j$ 个不可约数值半群的不可冗余交，则 $S$ 也可以表示为 $j-1$ 个不可约数值半群的不可冗余交。",
+          "title": "偶重数下不可约分解长度的逐步下降（García-Sánchez 与 O’Neill 的猜想 3.9）",
+          "value": "对于偶重数 $m=2k$，从任一满足 $k<j<m$ 的已实现长度 $j$ 反复应用该命题，即可得到从 $k$ 到 $j$ 的所有整数长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pedro A. García-Sánchez",
+          "Christopher O’Neill"
+        ],
+        "locator": "arXiv:2602.00404v1, §3, Conjecture 3.9, printed and PDF p. 10. Definitions in §1, pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Pedro A. García-Sánchez and Christopher O’Neill posed Conjecture 3.9. TrureTuring contributors prove the full implication in D5.S3.Arith.NumericalSemigroups.GarciaSanchezONeillEvenMultiplicityDescent.conjecture_3_9 at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "7f8d1c13c14e4d5bcd4e2799e453a52660b34242",
+        "sha256": "7088cd6efb75ca512228676e220de2322c29bd1bbf53b64a5daed246add6c593"
+      },
+      "state": "preparing",
+      "target_digest": "9b6a717ecb11e3c9d2ff198dad2a43535452912c9cd207b229f3bb3a8ad37f87"
+    }
+  }
 }
