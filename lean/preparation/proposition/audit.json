@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The full set of naturals has finite empty complement and multiplicity one. The even-multiplicity premise excludes it as the base.",
+      "clause": "numerical-domain",
+      "conclusion": "The output is a decomposition of the same numerical S into factors that themselves have finite complement.",
+      "definitions": "An additive submonoid contains zero and is closed under addition. The finite set complement is taken in all the naturals.",
+      "dependencies": "Mathlib provides additive submonoids, coercion to sets, set complement and finiteness. The abstract and Section 1 on page one give the source definition.",
+      "hypotheses": "The universal implication takes evenMultiplicityNumerical S as an explicit premise. Cofiniteness of the factors is part of the length predicate.",
+      "nonvacuity": "Example 3.7 uses S34, which contains six and the six consecutive integers from twelve through seventeen, hence every integer at least twelve.",
+      "quantifiers": "Every natural-number additive submonoid S is considered, subject to finite complement. Every factor is checked individually for the same property.",
+      "scope_and_credit": "This is the numerical-semigroup domain of García-Sánchez and O’Neill and of the fixed TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Although zero belongs to S, it is excluded from the minimum. A proposed multiplicity of zero fails the positivity requirement.",
+      "clause": "least-positive-multiplicity",
+      "conclusion": "The output concerns the same S with its original multiplicity. Only the count of factors changes.",
+      "definitions": "Positivity, membership and minimality among positive members give exactly the source definition of multiplicity.",
+      "dependencies": "The predicate uses natural-number order and membership to express the least positive integer in S from page one.",
+      "hypotheses": "The antecedent requires twice k to be the exact least positive element. It therefore gives both positivity of k and the evenness of the multiplicity.",
+      "nonvacuity": "Six is the smallest positive generator of S34 in Example 3.7, and every nonzero sum of its generators is at least six.",
+      "quantifiers": "For every positive natural n in S, the proposed multiplicity is at most n. The proposed multiplicity is required to belong to S.",
+      "scope_and_credit": "This clause accounts for the authors’ definition in Section 1 and its use for the base S in Conjecture 3.9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to one the strict interval has no integer. At k equal to zero no S has the stipulated least positive element.",
+      "clause": "even-multiplicity",
+      "conclusion": "The asserted decomposition is of the same S whose multiplicity was fixed in the premise.",
+      "definitions": "The expression twice k in the least-element predicate is the same quantity denoted m in the paper.",
+      "dependencies": "The formalization uses natural-number multiplication and the least-positive-element predicate for S.",
+      "hypotheses": "Both numericality and exact even multiplicity are required. An even element that is larger than the multiplicity cannot satisfy the exact condition.",
+      "nonvacuity": "The multiplicity-six example S34 on page ten gives k equal to three and has an attained input length of four.",
+      "quantifiers": "After choosing S, the target ranges over every natural k and j. The source’s integer k is positive by the exact multiplicity premise.",
+      "scope_and_credit": "The source is Conjecture 3.9 on page ten. It quantifies over even multiplicities in general.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If one candidate equals the factor, the equality disjunction holds. A representation with two properly larger candidates is precisely what the test rules out.",
+      "clause": "global-irreducibility",
+      "conclusion": "Every factor in each of the input and the output families must meet this global irreducibility test.",
+      "definitions": "If the intersection equals the factor, both T and U contain it. The equality disjunction excludes exactly the case where both contain it strictly.",
+      "dependencies": "Mathlib’s infimum on additive submonoids is intersection. The source definition on page one considers all numerical oversemigroups.",
+      "hypotheses": "The comparison oversemigroups must individually have finite complement. The decomposition independently requires the factor itself to have finite complement.",
+      "nonvacuity": "The length-four decomposition of S34 in Example 3.7 uses irreducible factors under the definition on page two.",
+      "quantifiers": "Each factor is tested against all pairs T and U of numerical semigroups whose intersection equals that factor.",
+      "scope_and_credit": "The test implements the authors’ global definition. The candidate factors can themselves have differing multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty intersection equals all naturals because the universal membership condition is vacuous. This includes the case of deleting the only factor of a length-one decomposition.",
+      "clause": "irredundant-length",
+      "conclusion": "The witness gives exact equality of the intersection with S and certifies each factor is essential, using the same definition for the input and output.",
+      "definitions": "Deleting a factor strictly enlarges the intersection exactly when the remaining factors contain an element omitted by the deleted factor. Every proper subfamily drops some factor, so its private omission also witnesses strict enlargement.",
+      "dependencies": "The proper-subfamily criterion is from Section 1 on page two. The equivalence follows from monotonicity of intersection under deletion.",
+      "hypotheses": "The factor set must have exactly the requested cardinality, and all factors must be irreducible numerical semigroups. Irredundancy rules out duplicates in the indexed source family.",
+      "nonvacuity": "Example 3.7 records length four for S34 under the source’s irredundancy requirement, so the four factors in such a decomposition are distinct.",
+      "quantifiers": "A positive length is witnessed by some finite set of factors. Membership equivalence quantifies over all naturals, and the omission requirement ranges over every factor.",
+      "scope_and_credit": "The paper’s decomposition definition governs both occurrences of length in Conjecture 3.9. The Lean encoding witnesses the enlargement directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal multiplicity is allowed. A factor with a larger multiplicity than S would fail to contain the least positive member of S.",
+      "clause": "factor-multiplicity",
+      "conclusion": "The resulting family is allowed to use any multiplicities compatible with the same intersection and irreducibility requirements.",
+      "definitions": "Each factor contains S by the intersection equality and therefore contains the multiplicity of S. Its own least positive member may be smaller.",
+      "dependencies": "Section 1 imposes no same-multiplicity restriction. Containment follows from equality of the intersection, and Remark 4.4 illustrates smaller factor multiplicity.",
+      "hypotheses": "The hypothesis allows any globally irreducible numerical oversemigroups providing the exact irredundant intersection.",
+      "nonvacuity": "Remark 4.4 on page fourteen uses a factor generated by 7, 11, 12 and 17 in a decomposition of a multiplicity-28 semigroup.",
+      "quantifiers": "Every factor must be numerical and irreducible. The exact least-positive-element predicate is imposed on S alone.",
+      "scope_and_credit": "This corresponds to the factor class used by García-Sánchez and O’Neill for decompositions of numerical semigroups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths equal to k or m are excluded from the input interval. For m equal to six the integers in the interval are four and five.",
+      "clause": "input-and-strict-bounds",
+      "conclusion": "An attained length under the two bounds triggers existence of the immediately preceding length of the same S.",
+      "definitions": "The chain of inequalities becomes two strict comparisons after substituting twice k for m. Length j requires exactly j essential factors.",
+      "dependencies": "Conjecture 3.9 on page ten supplies the bounds. Section 1 on page two specifies the meaning of an attained decomposition length.",
+      "hypotheses": "The target retains both strict inequalities and existence of a length-j decomposition as distinct input premises.",
+      "nonvacuity": "S34 in Example 3.7 has an attained length of four and multiplicity six, so the bounds read three less than four less than six.",
+      "quantifiers": "For each applicable S and integer j, the antecedent is existential over decompositions of length j. It uses the same k as the multiplicity premise.",
+      "scope_and_credit": "The target keeps both bounds as posed, including the upper bound present in the type of the fixed upstream theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least-positive premise forces k to be positive, and j greater than k gives j minus one at least k. Natural subtraction is exact here.",
+      "clause": "one-step-conclusion",
+      "conclusion": "The direction of the implication is from the attained length j to existence of length j minus one. This is the positive conjecture from the paper.",
+      "definitions": "The output length is exactly j minus one and satisfies the same irreducibility, exact intersection and private-omission conditions as the input.",
+      "dependencies": "The output uses the same length predicate and natural predecessor. The separate solution applies the registered upstream conjecture_3_9.",
+      "hypotheses": "The conclusion depends on the input length j together with the even-multiplicity premise and both strict inequalities.",
+      "nonvacuity": "With S34 and input length four as in Example 3.7, the specified output length is three, provided for multiplicity six by Theorem 3.5(b).",
+      "quantifiers": "For every admissible S and j, the target asserts existence of some family. Its factors are not required to belong to an input family.",
+      "scope_and_credit": "The authors pose the general step as Conjecture 3.9. Their Section 3 covers low-multiplicity cases and the fixed TrureTuring declaration proves the full implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "649edeabf7a45a1aba038b7c79f4747f982f4e125f62094692f24d137d5e6dc1",
+  "repository": "lean4human/L4H-20261210-052500-1B0C-garcia-sanchez-oneill-2026-even-multiplicity-descent",
+  "reviewer_operation": "site-review-gWf2tsZiQtP_Y9be4kxj5z_P0JN9pYc3KAsKmtSF0k4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete Conjecture 3.9 on page ten and its Section 1 definitions on pages one and two against the frozen manuscript and Lean target. The clauses cover the universal domain, finite complement, exact positive even multiplicity, both strict bounds, existence of the input length, the unrestricted class of globally irreducible factors, irredundancy and existence of exactly the predecessor length for the same S. The paper poses the full interval property separately as Conjecture 1.1. Its low-multiplicity results are special cases, and the fixed TrureTuring declaration proves the entire one-step implication.",
+  "source_digest": "7088cd6efb75ca512228676e220de2322c29bd1bbf53b64a5daed246add6c593",
+  "target_id": "proposition"
+}
