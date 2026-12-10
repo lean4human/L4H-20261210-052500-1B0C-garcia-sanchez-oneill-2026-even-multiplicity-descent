@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A numerical semigroup is an additive submonoid of $\\mathbb{N}_0$ with finite complement.",
+      "id": "numerical-domain",
+      "lean_fragment": "def evenMultiplicityNumerical (S : AddSubmonoid ℕ) : Prop :=\n  ((S : Set ℕ)ᶜ).Finite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its multiplicity is its least positive element, so $k$ is a positive integer.",
+      "id": "least-positive-multiplicity",
+      "lean_fragment": "def evenMultiplicityLeastPositive (S : AddSubmonoid ℕ) (m : ℕ) : Prop :=\n  0 < m ∧ m ∈ S ∧ ∀ n : ℕ, 0 < n → n ∈ S → m ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S$ be a numerical semigroup of even multiplicity $m=2k$.",
+      "id": "even-multiplicity",
+      "lean_fragment": "∀ k j : ℕ, evenMultiplicityLeastPositive S (2 * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A numerical semigroup is irreducible if it cannot be expressed as the intersection of two numerical semigroups that both strictly contain it.",
+      "id": "global-irreducibility",
+      "lean_fragment": "def evenMultiplicityIrreducible (S : AddSubmonoid ℕ) : Prop :=\n  ∀ T U : AddSubmonoid ℕ,\n    evenMultiplicityNumerical T → evenMultiplicityNumerical U → T ⊓ U = S → T = S ∨ U = S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A decomposition of length $r$ expresses $S$ as the intersection of $r$ such semigroups, where $r$ is a positive integer and removing any factor strictly enlarges the intersection. The empty intersection is $\\mathbb{N}_0$.",
+      "id": "irredundant-length",
+      "lean_fragment": "def evenMultiplicityDecomposition (S : AddSubmonoid ℕ) (C : Finset (AddSubmonoid ℕ)) : Prop :=\n  (∀ T ∈ C, evenMultiplicityNumerical T ∧ evenMultiplicityIrreducible T) ∧\n  (∀ n : ℕ, n ∈ S ↔ ∀ T ∈ C, n ∈ T) ∧\n  ∀ T ∈ C, ∃ n : ℕ, n ∉ T ∧ ∀ U ∈ C, U ≠ T → n ∈ U\n\n/-- A positive length attained by an irredundant decomposition of S. -/\ndef evenMultiplicityLength (S : AddSubmonoid ℕ) (j : ℕ) : Prop :=\n  0 < j ∧ ∃ C : Finset (AddSubmonoid ℕ), C.card = j ∧ evenMultiplicityDecomposition S C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Factors in either decomposition may have smaller multiplicity than $S$.",
+      "id": "factor-multiplicity",
+      "lean_fragment": "  (∀ T ∈ C, evenMultiplicityNumerical T ∧ evenMultiplicityIrreducible T) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $S$ has an irredundant decomposition into $j$ irreducible numerical semigroups with $k<j<m$",
+      "id": "input-and-strict-bounds",
+      "lean_fragment": "k < j → j < 2 * k →\n      evenMultiplicityLength S j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "then $S$ has an irredundant decomposition into $j-1$ irreducible numerical semigroups.",
+      "id": "one-step-conclusion",
+      "lean_fragment": "evenMultiplicityLength S j → evenMultiplicityLength S (j - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7f8d1c13c14e4d5bcd4e2799e453a52660b34242",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement makes the exact number of factors and global irreducibility explicit. For every factor it requires an element contained in all other factors and omitted by that factor alone.",
+      "credit": "Pedro A. García-Sánchez and Christopher O’Neill posed Conjecture 3.9 in arXiv:2602.00404v1. TrureTuring contributors proved this full implication in conjecture_3_9 at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "The conjecture asks whether attained decomposition lengths descend one step at a time down to half the even multiplicity. The paper studies this step alongside the broader question of whether the full set of lengths is an interval.",
+      "statement": "Let $S$ be a numerical semigroup of even multiplicity $m=2k$. If $S$ has an irredundant decomposition into $j$ irreducible numerical semigroups with $k<j<m$, then $S$ has an irredundant decomposition into $j-1$ irreducible numerical semigroups.",
+      "title": "Even-multiplicity descent for irreducible decompositions (García-Sánchez–O’Neill, Conjecture 3.9)"
+    },
+    "zh": {
+      "contribution": "形式化陈述明确给出因子的确切数目和全局不可约性。每个因子都必须排除至少一个其余因子全都包含的元素，以保证分解不可冗余。",
+      "credit": "Pedro A. García-Sánchez 与 Christopher O’Neill 在 arXiv:2602.00404v1 中提出猜想 3.9。TrureTuring 贡献者在固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 的 conjecture_3_9 中证明了这个完整蕴含。",
+      "motivation": "这个猜想问偶重数数值半群的分解长度，能否从一个已经达到的较大长度逐次下降到重数的一半。论文也考察整个长度集合是否为整数区间。",
+      "statement": "设数值半群 $S$ 的重数为偶数 $m=2k$。若 $k<j<m$，且 $S$ 可以表示为 $j$ 个不可约数值半群的不可冗余交，则 $S$ 也可以表示为 $j-1$ 个不可约数值半群的不可冗余交。",
+      "title": "偶重数下不可约分解长度的逐步下降（García-Sánchez 与 O’Neill 的猜想 3.9）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052500-1B0C-garcia-sanchez-oneill-2026-even-multiplicity-descent",
+  "review_scope": {
+    "boundary_cases": "At k equal to zero the least-positive premise fails. At k equal to one the input interval has no integer. Whenever the hypotheses hold, the predecessor j minus one is positive and natural subtraction agrees with integer subtraction.",
+    "correspondence": {
+      "conclusion": "The conclusion asserts some irredundant intersection of the same S with exactly j minus one globally irreducible numerical semigroups.",
+      "correspondence": "An element omitted by just one factor witnesses strict enlargement when that factor is deleted. The same element witnesses enlargement of any subfamily omitting that factor. In particular, irredundancy prohibits repeated factors.",
+      "definitions": "On pages 1–2, Section 1 defines the multiplicity, global irreducibility and decomposition into irreducibles. The decomposition must be an exact intersection and irredundant for every proper subfamily.",
+      "hypotheses": "The target assumes finite complement for the additive submonoid S, that its least positive element is twice k, that k is strictly less than j and j is strictly less than twice k, and that length j occurs.",
+      "reviewer": "site-review-gWf2tsZiQtP_Y9be4kxj5z_P0JN9pYc3KAsKmtSF0k4",
+      "scope": "The theorem states all of Conjecture 3.9 in v1 and permits arbitrary factor multiplicities consistent with containment. Conjecture 1.1 on the full length interval appears separately on page 2.",
+      "source_statement": "Conjecture 3.9 on printed and PDF page 10 gives a one-step descent for every numerical semigroup of even multiplicity, subject to two strict bounds on the attained length."
+    },
+    "dependencies": "The target uses Mathlib additive submonoids, finite complements, intersections and finite-set cardinality. The definitions follow Section 1. Only the separate Solution.lean imports the fixed TrureTuring theorem.",
+    "domains": "The semigroup and each factor are additive submonoids of the naturals including zero. Positivity of the multiplicity ensures the integer k from the source is positive, so quantifying over natural k with this premise is equivalent.",
+    "nonvacuity": "Example 3.7 on page 10 lists the multiplicity-six semigroup S34 generated by 6, 7, 15, 16, and 17 with attained length four. With k equal to three and j equal to four, all input premises hold.",
+    "preparer": "site-publication-7f8d1c13c14e4d5bcd4e2799e453a52660b34242",
+    "reviewer": "site-review-gWf2tsZiQtP_Y9be4kxj5z_P0JN9pYc3KAsKmtSF0k4",
+    "source_sha256": "7088cd6efb75ca512228676e220de2322c29bd1bbf53b64a5daed246add6c593",
+    "target_digest": "9b6a717ecb11e3c9d2ff198dad2a43535452912c9cd207b229f3bb3a8ad37f87"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pedro A. García-Sánchez",
+      "Christopher O’Neill"
+    ],
+    "locator": "arXiv:2602.00404v1, §3, Conjecture 3.9, printed and PDF p. 10. Definitions in §1, pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Pedro A. García-Sánchez and Christopher O’Neill posed Conjecture 3.9. TrureTuring contributors prove the full implication in D5.S3.Arith.NumericalSemigroups.GarciaSanchezONeillEvenMultiplicityDescent.conjecture_3_9 at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "7f8d1c13c14e4d5bcd4e2799e453a52660b34242",
+    "sha256": "7088cd6efb75ca512228676e220de2322c29bd1bbf53b64a5daed246add6c593"
+  },
+  "source_digest": "7088cd6efb75ca512228676e220de2322c29bd1bbf53b64a5daed246add6c593",
+  "sources": {
+    "README.md": {
+      "sha256": "7088cd6efb75ca512228676e220de2322c29bd1bbf53b64a5daed246add6c593"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- An additive submonoid of the naturals with finite complement. -/\ndef evenMultiplicityNumerical (S : AddSubmonoid ℕ) : Prop :=\n  ((S : Set ℕ)ᶜ).Finite\n\n/-- Irreducibility among all numerical semigroups. -/\ndef evenMultiplicityIrreducible (S : AddSubmonoid ℕ) : Prop :=\n  ∀ T U : AddSubmonoid ℕ,\n    evenMultiplicityNumerical T → evenMultiplicityNumerical U → T ⊓ U = S → T = S ∨ U = S\n\n/-- In the intersection, each factor omits an element belonging to every other factor. -/\ndef evenMultiplicityDecomposition (S : AddSubmonoid ℕ) (C : Finset (AddSubmonoid ℕ)) : Prop :=\n  (∀ T ∈ C, evenMultiplicityNumerical T ∧ evenMultiplicityIrreducible T) ∧\n  (∀ n : ℕ, n ∈ S ↔ ∀ T ∈ C, n ∈ T) ∧\n  ∀ T ∈ C, ∃ n : ℕ, n ∉ T ∧ ∀ U ∈ C, U ≠ T → n ∈ U\n\n/-- A positive length attained by an irredundant decomposition of S. -/\ndef evenMultiplicityLength (S : AddSubmonoid ℕ) (j : ℕ) : Prop :=\n  0 < j ∧ ∃ C : Finset (AddSubmonoid ℕ), C.card = j ∧ evenMultiplicityDecomposition S C\n\n/-- The least positive element of the submonoid. -/\ndef evenMultiplicityLeastPositive (S : AddSubmonoid ℕ) (m : ℕ) : Prop :=\n  0 < m ∧ m ∈ S ∧ ∀ n : ℕ, 0 < n → n ∈ S → m ≤ n\n\n/-- García-Sánchez and O’Neill, Conjecture 3.9 of arXiv:2602.00404v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S : AddSubmonoid ℕ), evenMultiplicityNumerical S →\n    ∀ k j : ℕ, evenMultiplicityLeastPositive S (2 * k) → k < j → j < 2 * k →\n      evenMultiplicityLength S j → evenMultiplicityLength S (j - 1)\n",
+    "state": "preparing",
+    "target_digest": "9b6a717ecb11e3c9d2ff198dad2a43535452912c9cd207b229f3bb3a8ad37f87"
+  },
+  "target_id": "proposition"
+}
